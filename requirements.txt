@@ -1,0 +1,10 @@
+Flask==2.3.3
+gunicorn
+requests
+openai
+pandas
+scikit-learn
+numpy
+flask
+gunicorn
+joblib

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:rgb(107, 106, 106);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            width: 300px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button[type="button"] {
+            background-color: #6c757d;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #ffffff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background-color: #0056b3;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📋 Admin Dashboard</h2>
+
+        <form method="GET" action="/admin">
+            <input type="hidden" name="key" value="secret123">
+            <input type="text" name="search" placeholder="Search by name, city, or interest" value="{{ search }}">
+            <button type="submit">Search</button>
+            <a href="/admin?key=secret123"><button type="button">Reset</button></a>
+        </form>
+        <form action="/export" method="get" style="display: inline;">
+            <a href="{{ url_for('export_leads') }}" class="btn btn-primary" <button type="submit" style="
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        ">
+        
+        </button>📥Download Leads as CSV</a>
+
+            
+        </form>
+        
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Interest</th>
+                <th>Action</th>
+            </tr>
+            {% for lead in leads %}
+            <tr>
+                <td>{{ lead[0] }}</td>
+                <td>{{ lead[1] }}</td>
+                <td>{{ lead[2] }}</td>
+                <td>{{ lead[3] }}</td>
+                <td>{{ lead[4] }}</td>
+                <td>{{ lead[5] }}</td>
+                <td>
+                    <form method="POST" action="/delete-lead/{{ lead[0] }}" class="delete-form" onsubmit="return confirm('Delete this lead?');">
+                        <button type="submit" style="background-color: #dc3545;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
+

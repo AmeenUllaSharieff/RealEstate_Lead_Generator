@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.env
+venv/
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Environment
+.env
+
+# Models / cache
+*.pkl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+

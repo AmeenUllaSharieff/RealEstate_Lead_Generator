@@ -1,0 +1,20 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    padding-top: 50px;
+}
+input, select {
+    padding: 10px;
+    margin: 10px;
+    width: 300px;
+}
+button {
+    padding: 10px 20px;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #0b7dda;
+}
